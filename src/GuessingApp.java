@@ -20,18 +20,23 @@ public class GuessingApp {
 
         GuessValidator guessValidator = new GuessValidator();
         HintService hintService = new HintService();
+        ValidationService validationService = new ValidationService();
 
         while (attempts < maxAttempts) {
 
             System.out.print("Enter your guess: ");
+            String input = scanner.nextLine();
 
-            if (!scanner.hasNextInt()) {
-                System.out.println("❌ Invalid input! Please enter a number.");
-                scanner.next();
+            int guess;
+
+            try {
+                guess = validationService.validateGuessInput(input);
+            } catch (InvalidInputException e) {
+                System.out.println(e.getMessage());
+                System.out.println("⚠️ This attempt will NOT be counted.\n");
                 continue;
             }
 
-            int guess = scanner.nextInt();
             attempts++;
 
             String result = guessValidator.validateGuess(guess, targetNumber);
@@ -54,6 +59,7 @@ public class GuessingApp {
             }
 
             System.out.println("Attempts left: " + (maxAttempts - attempts));
+            System.out.println();
         }
 
         if (attempts == maxAttempts) {
