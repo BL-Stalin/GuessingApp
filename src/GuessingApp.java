@@ -1,3 +1,5 @@
+import java.util.Scanner;
+
 public class GuessingApp {
 
     public static void main(String[] args) {
@@ -6,5 +8,47 @@ public class GuessingApp {
 
         GameConfig gameConfig = new GameConfig();
         gameConfig.showRules();
+
+        Scanner scanner = new Scanner(System.in);
+
+        int targetNumber = gameConfig.getTargetNumber();
+        int maxAttempts = gameConfig.getMaxAttempts();
+        int attempts = 0;
+
+        GuessValidator guessValidator = new GuessValidator();
+
+        while (attempts < maxAttempts) {
+
+            System.out.print("Enter your guess: ");
+
+            if (!scanner.hasNextInt()) {
+                System.out.println("❌ Invalid input! Please enter a number.");
+                scanner.next(); // clear invalid input
+                continue;
+            }
+
+            int guess = scanner.nextInt();
+            attempts++;
+
+            String result = guessValidator.validateGuess(guess, targetNumber);
+
+            if (result.equals("CORRECT")) {
+                System.out.println("✅ Correct! You guessed the number in " + attempts + " attempts.");
+                break;
+            } else if (result.equals("LOW")) {
+                System.out.println("📈 Higher!");
+            } else {
+                System.out.println("📉 Lower!");
+            }
+
+            System.out.println("Attempts left: " + (maxAttempts - attempts));
+        }
+
+        if (attempts == maxAttempts) {
+            System.out.println("❌ Game Over! You've used all attempts.");
+            System.out.println("The correct number was: " + targetNumber);
+        }
+
+        scanner.close();
     }
 }
