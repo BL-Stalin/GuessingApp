@@ -13,9 +13,13 @@ public class GuessingApp {
 
         int targetNumber = gameConfig.getTargetNumber();
         int maxAttempts = gameConfig.getMaxAttempts();
+        int maxHints = gameConfig.getMaxHints();
+
         int attempts = 0;
+        int hintCount = 0;
 
         GuessValidator guessValidator = new GuessValidator();
+        HintService hintService = new HintService();
 
         while (attempts < maxAttempts) {
 
@@ -23,7 +27,7 @@ public class GuessingApp {
 
             if (!scanner.hasNextInt()) {
                 System.out.println("❌ Invalid input! Please enter a number.");
-                scanner.next(); // clear invalid input
+                scanner.next();
                 continue;
             }
 
@@ -39,6 +43,14 @@ public class GuessingApp {
                 System.out.println("📈 Higher!");
             } else {
                 System.out.println("📉 Lower!");
+            }
+
+            // Hint generation after wrong guess
+            if (hintCount < maxHints) {
+                hintCount++;
+                System.out.println(hintService.generateHint(targetNumber, hintCount));
+            } else {
+                System.out.println("⚠️ No more hints available.");
             }
 
             System.out.println("Attempts left: " + (maxAttempts - attempts));
