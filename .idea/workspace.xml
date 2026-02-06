@@ -5,8 +5,8 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="c050905e-b99f-4ab4-92ed-9097afb03f18" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/InvalidInputException.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/ValidationService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/StorageService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/GuessingApp.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/GuessingApp.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -55,7 +55,7 @@
   "keyToString": {
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
-    "git-widget-placeholder": "feature/uc4-error-handling-validation",
+    "git-widget-placeholder": "feature/uc5-game-result-storage",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
